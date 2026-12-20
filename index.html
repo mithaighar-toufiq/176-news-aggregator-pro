@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#176 News Aggregator Pro - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="samplebar">SAMPLE DATA - Every article on this page is fictional demonstration content written for this project. Sources are invented, events did not happen, and nothing here is live or breaking news.</div>
+
+<header class="masthead">
+  <div class="mast-row">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="32" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 15h20M11 21h20M11 27h13M11 33h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M37 14l6 3v20a4 4 0 0 1-6 3" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/></svg>
+      <div>
+        <h1>The Daily Sample</h1>
+        <p class="sub">#176 | News Aggregator Pro | <span class="lvl">Advanced</span></p>
+      </div>
+    </div>
+    <div class="mast-tools">
+      <label class="searchbox">
+        <span class="sr">Search articles</span>
+        <input id="searchInput" type="search" placeholder="Search headlines, topics, sources" maxlength="80" autocomplete="off">
+      </label>
+      <button type="button" id="themeBtn" class="btn">Dark reading mode</button>
+    </div>
+  </div>
+  <div class="mast-stats">
+    <span><strong id="statArticles">0</strong> sample articles</span>
+    <span><strong id="statSources">0</strong> fictional sources</span>
+    <span><strong id="statSaved">0</strong> saved</span>
+    <span><strong id="statRead">0</strong> read</span>
+    <span class="mast-note">Offline demo. No feeds are fetched.</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolbar" aria-label="Filters">
+    <div class="chips" id="categoryChips"></div>
+    <div class="toolbar-row">
+      <label>Source
+        <select id="sourceSelect"></select>
+      </label>
+      <label>Sort
+        <select id="sortSelect">
+          <option value="newest" selected>Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="title">Headline A to Z</option>
+          <option value="reading">Shortest read</option>
+        </select>
+      </label>
+      <button type="button" id="savedToggle" class="btn" aria-pressed="false">Saved only</button>
+      <button type="button" id="clearBtn" class="btn">Clear filters</button>
+      <span id="resultCount" class="resultcount" role="status"></span>
+    </div>
+    <div class="trending">
+      <span class="trending-label">Trending tags in this sample set:</span>
+      <span id="trendingTags"></span>
+    </div>
+    <p id="activeTag" class="activetag" hidden></p>
+  </section>
+
+  <section id="articleGrid" class="grid" aria-live="polite"></section>
+  <p id="emptyState" class="empty" hidden></p>
+</main>
+
+<footer class="footer">
+  <p>The Daily Sample is an offline aggregator demo. All articles, sources and authors are fictional sample data; no news is fetched from anywhere.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+
+<div id="readerOverlay" class="reader-overlay" hidden>
+  <div class="reader-progress"><i id="readerProgressBar"></i></div>
+  <article class="reader" id="readerPanel" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-tools">
+      <button type="button" id="readerClose" class="btn">Back to headlines</button>
+      <div class="reader-toolgroup">
+        <button type="button" id="fontDown" class="btn small" title="Smaller text">A-</button>
+        <button type="button" id="fontUp" class="btn small" title="Larger text">A+</button>
+        <button type="button" id="readerSave" class="btn small">Save article</button>
+      </div>
+    </div>
+    <p class="reader-sample">Sample article - fictional content, not real news.</p>
+    <span id="readerCategory" class="cattag"></span>
+    <h2 id="readerTitle"></h2>
+    <p id="readerSummary" class="reader-summary"></p>
+    <p id="readerMeta" class="reader-meta"></p>
+    <div id="readerBody" class="reader-body"></div>
+    <p id="readerTags" class="reader-tags"></p>
+    <div class="reader-nav">
+      <button type="button" id="readerPrev" class="btn">Previous article</button>
+      <button type="button" id="readerNext" class="btn">Next article</button>
+    </div>
+  </article>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
